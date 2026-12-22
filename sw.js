@@ -1,4 +1,4 @@
-const CACHE='alpha-lab-full-core-v2';
+const CACHE='alpha-lab-full-core-v3';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('alpha-lab-')&&k!==CACHE&&k!=='alpha-lab-art-v1').map(k=>caches.delete(k)))),self.clients.claim()])));
