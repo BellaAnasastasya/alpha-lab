@@ -58,10 +58,11 @@ const heroUrls=name=>{
   "Yi Sun-shin":"yi_sun-shin"
  };
  const filename=special[name]||heroSlug(name).replaceAll('-','_');
- return [
+ return [...new Set([
   `https://raw.githubusercontent.com/Ceplin03/database-mlbb.Mobile-Legends-Bang-Bang/master/images-hero/${filename}.png`,
+  ...urls(H.get(name)),
   `https://mlbbhub.com/images/heroes/${heroSlug(name)}.png`
- ];
+ ])];
 };
 function face(urls,name,small=false){
  if(!urls.length)return `<span class="face"><span class="letters">${esc(name.slice(0,2))}</span></span>`;
@@ -208,7 +209,7 @@ byId('deepPanel').addEventListener('toggle',()=>{
  let checked=0,ok=0;
  const test=url=>new Promise(resolve=>{
   let finished=false;const img=new Image();
-  const timer=setTimeout(()=>done(false),2200);
+  const timer=setTimeout(()=>done(false),6000);
   function done(success){if(finished)return;finished=true;clearTimeout(timer);img.onload=null;img.onerror=null;resolve(success?img:null)}
   img.onload=()=>done(true);img.onerror=()=>done(false);img.referrerPolicy='no-referrer';img.src=url;
  });
